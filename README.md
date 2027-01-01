@@ -2,9 +2,9 @@
 
 **Offline-first network configuration for fresh and isolated Linux installations.**
 
-LNS is a small Bash utility designed to help configure a Linux server's network when DHCP or normal network access is unavailable during initial setup. The current engineering preview targets **Ubuntu Server 24.04 LTS on AMD64** and uses Netplan.
+LNS is a small Bash utility designed to configure a Linux server's network when DHCP or normal network access is unavailable during initial setup. The first public tested release is **v0.2.4**, targeting **Ubuntu Server 24.04 LTS on AMD64** and using Netplan.
 
-> **Status: first public release — v0.2.4.** The current validated target is Ubuntu Server 24.04 LTS on AMD64. Validate on a disposable VM before using it on a physical or production system.
+> **Release status: v0.2.4 — first public tested release.** The current validated target is Ubuntu Server 24.04 LTS on AMD64. Review the safety notes and validate in a disposable VM before using it on a physical or production system.
 
 ## Current capabilities
 
@@ -46,7 +46,7 @@ There are **two different ZIP downloads on GitHub**. They are not interchangeabl
 ### Option A — Download the ready-made ISO (recommended)
 
 1. Open the [Releases page](https://github.com/navidhalalzad/linux-network-setup/releases).
-2. Open the latest published release (currently **v0.2.4**).
+2. Open release **v0.2.4**.
 3. Under **Assets**, download both files:
    - `linux-network-setup-0.2.4-amd64.iso`
    - `linux-network-setup-0.2.4-amd64.iso.sha256`
@@ -150,7 +150,7 @@ Review `--help` for all available options. Use `--takeover-existing` only after 
 - Check that the selected IP address is unused and that the prefix, gateway, VLAN, and DNS values match the target network.
 - LNS modifies system network configuration and may disconnect active sessions.
 - Backups are stored under `/var/backups/lns` by default.
-- Do not use this preview on production systems without independent recovery access.
+- Although v0.2.4 has been manually tested in an ESXi-hosted Ubuntu Server VM, validate it in your own disposable environment and retain independent recovery access before production use.
 
 ## Development
 

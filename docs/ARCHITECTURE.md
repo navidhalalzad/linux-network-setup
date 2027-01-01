@@ -24,6 +24,8 @@ LNS provides an offline-first, local-console workflow for configuring a static n
 
 The local console requirement is important: SSH can be disconnected by the network change being tested.
 
-## Current scope and limitations
+## Validated target and limitations
 
-The current engineering preview is tested on Ubuntu Server 24.04 LTS / AMD64. Other distributions, release versions, boot environments, and network managers are not yet claimed as supported. VLAN behavior and complex multi-interface configurations require additional test coverage.
+The first public tested release is **v0.2.4**. Manual integration testing was completed on Ubuntu Server 24.04 LTS / AMD64 in an ESXi-hosted virtual machine. See [TESTING.md](TESTING.md) for the recorded test scope.
+
+This validation does not imply support for every Linux distribution, release, boot environment, NIC driver, VLAN topology, or network manager. Ubuntu Server 24.04 LTS / AMD64 is the only currently validated target. Additional platform and topology coverage requires separate testing before being claimed as supported.

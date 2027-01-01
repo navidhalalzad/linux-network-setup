@@ -1,0 +1,50 @@
+name: Build data ISO
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install ISO authoring tool
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xorriso
+
+      - name: Run safe shell checks
+        run: |
+          bash -n src/lns.sh
+          bash -n src/start.sh
+          bash tests/run.sh
+
+      - name: Build data ISO
+        run: bash scripts/build-iso.sh
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-network-setup-data-iso
+          path: |
+            build/*.iso
+            build/*.iso.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach ISO to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            build/*.iso
+            build/*.iso.sha256
+          generate_release_notes: true

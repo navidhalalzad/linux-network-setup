@@ -122,7 +122,7 @@ validate_dns() {
   local -a servers
   [[ -n "$1" ]] || return 0
   IFS=',' read -r -a servers <<< "$1"
-  (("${#servers[@]}" > 0)) || return 1
+  ((${#servers[@]} > 0)) || return 1
   for item in "${servers[@]}"; do is_ipv4 "$item" || return 1; done
 }
 detect_os() {
@@ -192,7 +192,7 @@ EOF
           via: ${gateway}
 EOF
     fi
-    if (("${#servers[@]}")); then
+    if ((${#servers[@]})); then
       printf '      nameservers:\n        addresses:\n'
       for item in "${servers[@]}"; do printf '          - %s\n' "$item"; done
     fi
@@ -208,7 +208,7 @@ EOF
           via: ${gateway}
 EOF
     fi
-    if (("${#servers[@]}")); then
+    if ((${#servers[@]})); then
       printf '      nameservers:\n        addresses:\n'
       for item in "${servers[@]}"; do printf '          - %s\n' "$item"; done
     fi

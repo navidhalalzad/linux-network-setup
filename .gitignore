@@ -1,0 +1,8 @@
+/build/
+/dist/
+*.iso
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.swp

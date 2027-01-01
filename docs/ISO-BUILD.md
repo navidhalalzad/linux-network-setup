@@ -17,10 +17,10 @@ From the repository root:
 bash scripts/build-iso.sh
 ```
 
-Output:
+For the v0.2.4 source, the output is:
 
-- `build/linux-network-setup-0.2.4-dev-amd64.iso`
-- `build/linux-network-setup-0.2.4-dev-amd64.iso.sha256`
+- `build/linux-network-setup-0.2.4-amd64.iso`
+- `build/linux-network-setup-0.2.4-amd64.iso.sha256`
 
 The version is read from `src/lns.sh`. The output directory can be overridden with `OUT_DIR=/path/to/output`.
 
@@ -45,7 +45,7 @@ Workflow artifacts are temporary CI downloads; tagged GitHub Releases are the re
    lsblk -f
    ```
 
-7. Mount the actual device (commonly `/dev/sr0`) read-only and run the launcher:
+7. Mount the actual device (commonly `/dev/sr0`) read-only, verify the ISO contents, and run the launcher:
 
    ```bash
    sudo mkdir -p /mnt/lns

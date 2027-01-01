@@ -35,4 +35,5 @@ xorriso -as mkisofs \
   "$STAGE"
 
 echo "Created: $ISO"
-sha256sum "$ISO" | tee "$ISO.sha256"
+(cd "$OUT_DIR" && sha256sum "$(basename "$ISO")" > "$(basename "$ISO").sha256")
+cat "$ISO.sha256"

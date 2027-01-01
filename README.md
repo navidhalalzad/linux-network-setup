@@ -4,7 +4,7 @@
 
 LNS is a small Bash utility designed to help configure a Linux server's network when DHCP or normal network access is unavailable during initial setup. The current engineering preview targets **Ubuntu Server 24.04 LTS on AMD64** and uses Netplan.
 
-> **Status: engineering preview — 0.2.4-dev.** This is not a stable release. Validate on a disposable VM before using it on a physical or production system.
+> **Status: engineering preview — 0.2.4.** This is not a stable release. Validate on a disposable VM before using it on a physical or production system.
 
 ## Current capabilities
 
@@ -49,8 +49,8 @@ There are **two different ZIP downloads on GitHub**. They are not interchangeabl
 2. Open the latest successful **Build data ISO** workflow run.
 3. In the **Artifacts** section at the bottom, download `linux-network-setup-data-iso`.
 4. Extract the downloaded ZIP on your computer. Inside it you will find:
-   - `linux-network-setup-0.2.4-dev-amd64.iso`
-   - `linux-network-setup-0.2.4-dev-amd64.iso.sha256`
+   - `linux-network-setup-0.2.4-amd64.iso`
+   - `linux-network-setup-0.2.4-amd64.iso.sha256`
 5. Upload the extracted `.iso` file (not the ZIP) to an ESXi datastore using the Datastore Browser.
 
 > A GitHub Actions artifact is itself delivered as a ZIP. Extract it before selecting the ISO in ESXi. Do not select the artifact ZIP or the **Code → Download ZIP** source archive as a virtual CD/DVD image.

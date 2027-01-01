@@ -38,15 +38,20 @@ sudo bash src/start.sh
 
 ## Run from the ESXi data ISO
 
-The project ISO is a **data ISO, not a bootable operating-system image**. Attach it to the VM's virtual CD/DVD drive, boot the installed Ubuntu system, then run:
+The project ISO is a **data ISO, not a bootable operating-system image**. Build it locally with `bash scripts/build-iso.sh`, or download the `linux-network-setup-data-iso` artifact from the latest successful **Build data ISO** workflow run in GitHub Actions. Tagged versions publish the ISO and its checksum as GitHub Release assets. See [docs/ISO-BUILD.md](docs/ISO-BUILD.md) for the full build and ESXi attachment procedure.
+
+Attach the ISO to the VM's virtual CD/DVD drive, enable **Connected** and **Connect at power on**, then boot the already-installed Ubuntu system. From the local VM console:
 
 ```bash
+lsblk -f                         # identify the optical device (often /dev/sr0)
 sudo mkdir -p /mnt/lns
 sudo mount -o ro /dev/sr0 /mnt/lns
+cd /mnt/lns
+sha256sum -c sha256.txt
 sudo bash /mnt/lns/start.sh
 ```
 
-Device names may differ; verify the ISO device with `lsblk -f` before mounting.
+The device name may differ; always verify it with `lsblk -f`. Do not boot from this ISO; it is not bootable.
 
 ## Restore
 

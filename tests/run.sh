@@ -9,7 +9,7 @@ bash -n "$LNS"
 bash -n "$START"
 
 version="$(bash "$LNS" --version)"
-[[ "$version" == "LNS 0.2.4-dev" ]] || {
+[[ "$version" == "LNS 0.2.4" ]] || {
   printf 'Unexpected version output: %s\n' "$version" >&2
   exit 1
 }

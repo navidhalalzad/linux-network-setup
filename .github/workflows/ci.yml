@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  shell-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bash syntax checks
+        run: |
+          bash -n src/lns.sh
+          bash -n src/start.sh
+          bash -n tests/run.sh
+      - name: Safe CLI checks
+        run: bash tests/run.sh

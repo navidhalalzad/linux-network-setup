@@ -4,7 +4,7 @@
 
 LNS is a small Bash utility designed to help configure a Linux server's network when DHCP or normal network access is unavailable during initial setup. The current engineering preview targets **Ubuntu Server 24.04 LTS on AMD64** and uses Netplan.
 
-> **Status: engineering preview — 0.2.4.** This is not a stable release. Validate on a disposable VM before using it on a physical or production system.
+> **Status: first public release — v0.2.4.** The current validated target is Ubuntu Server 24.04 LTS on AMD64. Validate on a disposable VM before using it on a physical or production system.
 
 ## Current capabilities
 
@@ -45,15 +45,24 @@ There are **two different ZIP downloads on GitHub**. They are not interchangeabl
 
 ### Option A — Download the ready-made ISO (recommended)
 
-1. Open the repository's [Actions page](https://github.com/navidhalalzad/linux-network-setup/actions).
-2. Open the latest successful **Build data ISO** workflow run.
-3. In the **Artifacts** section at the bottom, download `linux-network-setup-data-iso`.
-4. Extract the downloaded ZIP on your computer. Inside it you will find:
+1. Open the [Releases page](https://github.com/navidhalalzad/linux-network-setup/releases).
+2. Open the latest published release (currently **v0.2.4**).
+3. Under **Assets**, download both files:
    - `linux-network-setup-0.2.4-amd64.iso`
    - `linux-network-setup-0.2.4-amd64.iso.sha256`
-5. Upload the extracted `.iso` file (not the ZIP) to an ESXi datastore using the Datastore Browser.
+4. Verify the ISO checksum before using it:
+   - On Linux:
+     ```bash
+     sha256sum -c linux-network-setup-0.2.4-amd64.iso.sha256
+     ```
+   - On Windows (PowerShell):
+     ```powershell
+     Get-FileHash .\linux-network-setup-0.2.4-amd64.iso -Algorithm SHA256
+     ```
+     Compare the displayed hash with the value in the downloaded `.sha256` file.
+5. Upload the verified `.iso` file (not the checksum file) to an ESXi datastore using the Datastore Browser.
 
-> A GitHub Actions artifact is itself delivered as a ZIP. Extract it before selecting the ISO in ESXi. Do not select the artifact ZIP or the **Code → Download ZIP** source archive as a virtual CD/DVD image.
+> Download the ISO directly from **Releases → Assets**. Do not use **Code → Download ZIP** as a virtual CD/DVD image; that ZIP contains source code, not the ready-made ISO.
 
 ### Option B — You downloaded Code → Download ZIP
 

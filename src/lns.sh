@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Linux Network Setup (LNS) v0.2.4-dev
+# Linux Network Setup (LNS) v0.2.4
 # Offline-first local-console network bootstrap for Ubuntu Server 24.04 LTS.
 set -Eeuo pipefail
 IFS=$'\n\t'
 
-LNS_VERSION="0.2.4-dev"
+LNS_VERSION="0.2.4"
 NETPLAN_DIR="${LNS_NETPLAN_DIR:-/etc/netplan}"
 BACKUP_ROOT="${LNS_BACKUP_ROOT:-/var/backups/lns}"
 CLOUD_CFG_DIR="${LNS_CLOUD_CFG_DIR:-/etc/cloud/cloud.cfg.d}"
